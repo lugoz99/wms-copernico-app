@@ -1,9 +1,10 @@
 import hashlib
 from config.database import Database
 
+
 class User:
     """Modelo de Usuario"""
-    
+
     @staticmethod
     def authenticate(username, password):
         """Autentica un usuario por username o email"""
@@ -16,7 +17,7 @@ class User:
         """
         users = Database.execute_query(query, (username, username, password_hash))
         return users[0] if users else None
-    
+
     @staticmethod
     def create(username, email, password, nombre_completo):
         """Crea un nuevo usuario"""
@@ -27,31 +28,28 @@ class User:
         """
         # Rol 2 = Cliente por defecto
         user_id = Database.execute_query(
-            query, 
-            (username, email, password_hash, nombre_completo, 2),
-            fetch=False
+            query, (username, email, password_hash, nombre_completo, 2), fetch=False
         )
         return user_id
-    
+
     @staticmethod
     def exists(username=None, email=None):
         """Verifica si un usuario o email ya existe"""
         if username:
             result = Database.execute_query(
                 "SELECT COUNT(*) as count FROM usuarios WHERE username = %s",
-                (username,)
+                (username,),
             )
-            return result[0]['count'] > 0
-        
+            return result[0]["count"] > 0
+
         if email:
             result = Database.execute_query(
-                "SELECT COUNT(*) as count FROM usuarios WHERE email = %s",
-                (email,)
+                "SELECT COUNT(*) as count FROM usuarios WHERE email = %s", (email,)
             )
-            return result[0]['count'] > 0
-        
+            return result[0]["count"] > 0
+
         return False
-    
+
     @staticmethod
     def get_by_id(user_id):
         """Obtiene un usuario por ID"""
@@ -63,3 +61,15 @@ class User:
         """
         users = Database.execute_query(query, (user_id,))
         return users[0] if users else None
+
+    @staticmethod
+    def get_all_users(query=None):
+        """Obtiene todos los usuarios con nombre de rol"""
+        if query is None:
+            query = """
+                SELECT u.id, u.username, u.email, u.nombre_completo, u.activo, r.nombre as rol
+                FROM usuarios u
+                JOIN roles r ON u.rol_id = r.id
+                ORDER BY u.username
+            """
+        return Database.execute_query(query)

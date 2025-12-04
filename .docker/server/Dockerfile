@@ -54,6 +54,7 @@ RUN pip install --no-cache-dir --upgrade pip setuptools wheel
 
 RUN pip install --no-cache-dir \
     Django==5.0.0 \
+    djangorestframework>=3.1\
     mysqlclient==2.2.1 \
     python-dotenv==1.0.0 \
     django-cors-headers==4.3.1 \
