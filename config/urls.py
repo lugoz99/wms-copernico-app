@@ -7,11 +7,14 @@ from app.api.purchase_detail_api import PurchaseDetailAPIView
 from app.api.role_api import RoleAPIView
 
 from app.api.category_api import CategoryAPIView
+
+# from app.api.sale_detail_api import SaleDetailAPIView
+from app.api.sale_detail_api import SaleDetailAPIView, SaleDetailBySaleAPIView
 from app.api.supplier_api import SupplierAPIView
 
 from app.api.user_api import UserAPIView
 from app.api.warehouse_api import WarehouseAPIView
-from app.api.sale_api import SaleAPIView
+from app.api.sale_api import SaleAPIView, SaleStatsAPIView
 from app.api.purchase_api import PurchaseAPIView
 from app.api.inventory_movement_api import InventoryMovementAPIView
 
@@ -54,8 +57,11 @@ urlpatterns = [
         name="api_warehouses_detail",
     ),
     # Sales API
-    path("api/sales/", SaleAPIView.as_view(), name="api_sales_list"),
-    path("api/sales/<int:pk>/", SaleAPIView.as_view(), name="api_sales_detail"),
+    # path("api/sales/", SaleAPIView.as_view(), name="api_sales_list"),
+    # path("api/sales/<int:pk>/", SaleAPIView.as_view(), name="api_sales_detail"),
+    path("api/sales/", SaleAPIView.as_view(), name="sales-list"),
+    path("api/sales/<int:pk>/", SaleAPIView.as_view(), name="sale-detail"),
+    path("api/sales/stats/", SaleStatsAPIView.as_view(), name="sales-stats"),
     # Purchases API
     path("api/purchases/", PurchaseAPIView.as_view(), name="api_purchases_list"),
     path(
@@ -86,4 +92,23 @@ urlpatterns = [
     ),
     path("api/users/", UserAPIView.as_view(), name="api_users_list_create"),
     path("api/users/<int:pk>/", UserAPIView.as_view(), name="api_users_detail"),
+    # path(
+    #     "api/sale-details/", SaleDetailAPIView.as_view(), name="api_sale_details_list"
+    # ),
+    # path(
+    #     "api/sale-details/<int:pk>/",
+    #     SaleDetailAPIView.as_view(),
+    #     name="api_sale_details_detail",
+    # ),
+    path("api/sale-details/", SaleDetailAPIView.as_view(), name="sale-details-list"),
+    path(
+        "api/sale-details/<int:pk>/",
+        SaleDetailAPIView.as_view(),
+        name="sale-detail-detail",
+    ),
+    path(
+        "api/sales/<int:sale_id>/details/",
+        SaleDetailBySaleAPIView.as_view(),
+        name="sale-details-by-sale",
+    ),
 ]

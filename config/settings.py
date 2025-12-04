@@ -12,6 +12,7 @@ def configure_django():
     settings.configure(
         DEBUG=True,
         SECRET_KEY="mi-clave-secreta-super-segura",
+        DEFAULT_AUTO_FIELD="django.db.models.BigAutoField",
         ALLOWED_HOSTS=["*"],
         ROOT_URLCONF="config.urls",
         USE_TZ=True,
@@ -50,6 +51,7 @@ def configure_django():
         STATICFILES_DIRS=[os.path.join(BASE_DIR, "app", "static")],
         # Configuración de CORS
         CORS_ALLOWED_ORIGINS=[
+            "http://127.0.0.1:3000",
             "http://localhost:3000",  # Frontend Next.js
         ],
         # Para permitir todos los orígenes (solo dev)

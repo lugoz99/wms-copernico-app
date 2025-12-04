@@ -1,70 +1,15 @@
-from config.database import Database
+from django.db import models
 
-class Category:
-    @staticmethod
-    def get_all():
-        """Obtiene todas las categorías"""
-        query = """
-            SELECT id, nombre, descripcion 
-            FROM wms_management_system.categorias 
-            WHERE activo = 1
-            ORDER BY nombre
-        """
-        return Database.execute_query(query)
-    
-    @staticmethod
-    def get_by_id(category_id):
-        """Obtiene una categoría por su ID"""
-        query = """
-            SELECT id, nombre, descripcion 
-            FROM wms_management_system.categorias 
-            WHERE id = %s AND activo = 1
-        """
-        result = Database.execute_query(query, (category_id,))
-        return result[0] if result else None
-    
-    @staticmethod
-    def count():
-        """Cuenta el total de categorías"""
-        query = "SELECT COUNT(*) as total FROM wms_management_system.categorias WHERE activo = 1"
-        result = Database.execute_query(query)
-        return result[0]['total'] if result else 0
-    
-    @staticmethod
-    def create(data):
-        """Crea una nueva categoría"""
-        query = """
-            INSERT INTO wms_management_system.categorias (nombre, descripcion, activo)
-            VALUES (%s, %s, %s)
-        """
-        params = (
-            data['nombre'],
-            data.get('descripcion', ''),
-            data.get('activo', 1)
-        )
-        return Database.execute_query(query, params, fetch=False)
-    
-    @staticmethod
-    def update(category_id, data):
-        """Actualiza una categoría existente"""
-        query = """
-            UPDATE wms_management_system.categorias 
-            SET nombre = %s, 
-                descripcion = %s, 
-                activo = %s
-            WHERE id = %s
-        """
-        params = (
-            data['nombre'],
-            data.get('descripcion', ''),
-            data.get('activo', 1),
-            category_id
-        )
-        return Database.execute_query(query, params, fetch=False)
-    
-    @staticmethod
-    def delete(category_id):
-        """Elimina una categoría (soft delete cambiando activo a 0)"""
-        query = "UPDATE wms_management_system.categorias SET activo = 0 WHERE id = %s"
-        return Database.execute_query(query, (category_id,), fetch=False)
 
+class Category(models.Model):
+    nombre = models.CharField(max_length=100, unique=True)
+    descripcion = models.TextField(blank=True)
+    activo = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "categorias"  # Para mantener la tabla igual que en tu DB existente
+        ordering = ["nombre"]
+
+    def __str__(self):
+        return self.nombre
